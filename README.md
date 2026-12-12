@@ -78,6 +78,34 @@ Each `_json` column holds a JSON array of objects. Use `[]` for an empty array, 
 
 ---
 
+## Published metrics dashboard
+
+Open the [interactive metrics dashboard](https://dignelidxdx.github.io/hackerrank-orchestrate-december-2026/) to review the scored run. The screenshot below shows the published dashboard.
+
+![Campaign metrics dashboard showing aggregate results for 500 requests](./docs/assets/metrics-dashboard.png)
+
+### Outcome in this run
+
+- **500 requests** across **30 campaign briefs** were processed.
+- The independent evaluator reports **500 passed, 0 failed, and 0 needing review**. It checks scope eligibility, the `as_of` cutoff, metric values and statuses, citation integrity, budget and secondary limits, and CSV structure and coverage.
+- The dashboard reports **$54,550.00 allocated** (77.78% of **$70,136.00**) and **$15,586.00 left unallocated**. Unallocated funds indicate that the rules and evidence did not support spending the remainder.
+- The requests cover three objectives: highest net contribution, lowest cost per outcome, and highest confirmed volume. The dashboard lets reviewers filter and inspect individual cases, recommended options, metrics, and rationale.
+
+These are computed results from the challenge's supplied CSV and SQLite dataset. The campaign performance figures in that dataset are synthetic; they are not live results from real client campaigns. The submitted `output.csv` contains one allocation plan per scored request.
+
+### How the result is produced
+
+1. `code/main.py` starts the agent through `campaign_agent.bootstrap.main`.
+2. `CsvRequestRepository` reads `dataset/marketing_requests.csv`, including each case's campaign, decision date (`as_of`), budget, objective, and metric rules. `MarkdownBriefRepository` loads the matching campaign brief, while `SqliteCampaignDataRepository` retrieves eligible scopes, ads, delivery, outcome, secondary metric, spending-limit, comparison, and video evidence from the supplied database files.
+3. `CampaignAnalysisService.analyze` calculates evidence-backed metrics for eligible ad and scope combinations. `CampaignDecisionService.decide` ranks candidates against the campaign objective and secondary guardrail, applies spend caps, and leaves unsupported budget unallocated.
+4. `CampaignRunService.execute` runs the case flow and writes `output.csv` plus per-case traces. The separate `code/evaluation/main.py` independently re-reads the evidence and checks the generated plans; the dashboard presents the saved run and evaluation for review.
+
+### GitHub Pages workflow
+
+The repository uses the **Static HTML** publishing approach in [`.github/workflows/publish-metrics-dashboard.yml`](./.github/workflows/publish-metrics-dashboard.yml). On a `main` push that changes the dashboard or its workflow, GitHub Actions copies only `code/evaluation/metrics_dashboard.html` to `index.html`, uploads that static site artifact, and deploys it to GitHub Pages. The workflow can also be started manually from the Actions tab. Its `github-pages` environment exposes the published URL after a successful deployment. The HTML dashboard is a presentation layer; it does not recalculate allocations or change `output.csv`.
+
+---
+
 ## Evaluation
 
 Scoring considers whether each plan uses eligible ads and placements, reconciles to the request budget, and supports the client’s objective and secondary limit. It also considers whether the metrics, creative recommendations, comparison findings or test proposals, citations, and rationale follow from the evidence available by `as_of`.
