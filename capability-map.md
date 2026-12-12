@@ -11,6 +11,7 @@ This approved map decomposes the campaign decision system into independently ver
 | `client-decision` | Apply the client's typed strategy, eligible scopes, outcomes, guardrails, and budget to recommend a plan | `metric-analysis`, `strategy-catalog` |
 | `output-generation` | Serialize plans and per-case traces to the exact required CSV columns and usage artifacts with stable ordering | `client-decision` |
 | `independent-evaluation` | Re-query source evidence through separately composed repositories and verify retrieval, metrics, constraints, citations, and output contract | `evidence-querying`, `output-generation` |
+| `dashboard-publishing` | Publish the self-contained evaluator metrics dashboard as a GitHub Pages site when its HTML changes | `independent-evaluation` |
 
 Build order: `request-contract` → `strategy-catalog` → `evidence-querying` → `metric-analysis` → `client-decision` → `output-generation` → `independent-evaluation`.
 

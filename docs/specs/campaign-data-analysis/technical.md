@@ -17,6 +17,10 @@ code/evaluation/usage_report.md
 
 Target layout and responsibilities are specified in [functional.md](functional.md#current-and-target-code-structure). Keep `code/main.py` as the stable command-line entry point and `code/evaluation/main.py` as the evaluator entry point. Implement the approved `domain/`, `application/`, `infrastructure/`, and `presentation/` layers under `code/campaign_agent/`, plus `bootstrap.py` as composition root. Preserve report locations. The package README documents exact commands and optional OpenAI configuration. Root `output.csv` is produced at runtime, never stored in the code package. Data stays in `dataset/` and is not copied into `code.zip`.
 
+### Dashboard publication
+
+The self-contained `code/evaluation/metrics_dashboard.html` may be published as a static GitHub Pages site for human review. The GitHub Actions workflow copies only this HTML file to the Pages artifact as `index.html`; it does not run the campaign agent, publish the dataset or evaluator reports, or change scoring outputs. A push to `main` that changes the dashboard or its publishing workflow triggers deployment, and `workflow_dispatch` supports manual redeployment. The deployment URL is exposed in the workflow's `github-pages` environment and job summary. GitHub Pages must be enabled with GitHub Actions as its publishing source.
+
 ### Layered architecture, controller/services/repositories, and dependency injection
 
 - **Domain:** typed requests, campaign strategies, metric/result states, campaign performance, allocation plans, and business rules. No imports from `sqlite3`, CSV/path handling, network SDKs, or CLI frameworks.
