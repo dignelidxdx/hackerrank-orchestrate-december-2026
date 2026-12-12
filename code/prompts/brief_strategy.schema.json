@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "campaign_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "summary": {"type": ["string", "null"], "maxLength": 600},
+    "primary_metric": {"type": ["string", "null"], "maxLength": 300},
+    "qualifying_outcome": {"type": ["string", "null"], "maxLength": 300},
+    "outcome_unit": {"type": ["string", "null"], "maxLength": 80},
+    "deduplication_rule": {"type": ["string", "null"], "maxLength": 300},
+    "attribution_window_hours": {"type": ["integer", "null"], "minimum": 1, "maximum": 8760},
+    "return_treatment": {"type": ["string", "null"], "maxLength": 300},
+    "settlement_required": {"type": "boolean"},
+    "status": {"type": "string", "enum": ["extracted", "needs_review"]},
+    "ambiguities": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 300}},
+    "source_excerpts": {"type": "array", "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 240}}
+  },
+  "required": [
+    "campaign_id",
+    "summary",
+    "primary_metric",
+    "qualifying_outcome",
+    "outcome_unit",
+    "deduplication_rule",
+    "attribution_window_hours",
+    "return_treatment",
+    "settlement_required",
+    "status",
+    "ambiguities",
+    "source_excerpts"
+  ]
+}

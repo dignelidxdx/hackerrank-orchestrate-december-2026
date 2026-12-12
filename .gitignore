@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.uv-cache/
+output.csv
+log.txt
+agent-trace/
+chat_transcript.zip
+code.zip
+agent-trace.zip
+code/evaluation/traces.jsonl
+code/evaluation/sample_*
+.campaign-cache/
+.atl/
